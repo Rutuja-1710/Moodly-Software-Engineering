@@ -1,0 +1,14 @@
+# Runs PostgreSQL only. The API itself runs with `npm start`.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: moodly
+      POSTGRES_PASSWORD: moodly
+      POSTGRES_DB: moodly
+    ports:
+      - "5432:5432"
+    volumes:
+      - moodly_pg:/var/lib/postgresql/data
+volumes:
+  moodly_pg:
